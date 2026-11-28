@@ -161,18 +161,29 @@ nav ul li a:hover {
     color: white;
 }
 
-.project-cards {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
-    gap: 30px;
-}
 .project-card {
     background-color: #222020;
     padding: 20px;
-    min-width: 300px;
+    width: 300px;            /* Keeps every card the exact same width */
+    max-width: 100%;         /* Shrinks smoothly on smaller screens */
+    box-sizing: border-box;  /* Prevents padding from breaking layout width */
     border-radius: 0 0 0 40px;
     border-left: 12px groove #d8d8d8;
+}
+
+.project-cards {
+    display: flex;
+    flex-direction: row; /* Stacks cards in a single vertical column */
+    align-items: center;    /* Centers the cards horizontally */
+    gap: 30px;              /* Keeps spacing between the stacked cards */
+}
+
+.project-card img {
+    width: 100%;             /* Fills the card width */
+    height: 180px;           /* Forces all project images to a uniform height */
+    object-fit: cover;       /* Crops/fits the image neatly without distortion */
+    border-radius: 4px;      /* Smooths image corners */
+    display: block;
 }
 .project-card h3 {
     color: #fff9f8;
@@ -236,6 +247,11 @@ nav ul li a:hover {
     border-radius: 20px;
     box-shadow: 8px 8px 0 #2b2926;
   }
+
+.contact-form,
+.contact-form label {
+    color: white;
+}
 
   .contact-form h3 {
     font-size: 24px;
